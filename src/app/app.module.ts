@@ -14,6 +14,8 @@ import {MatGridListModule} from '@angular/material/grid-list';
 import {MatMenuModule} from '@angular/material/menu';
 import { MikematthewsComponent } from './demo/mikematthews/mikematthews.component';
 import { BernieconwayComponent } from './demo/bernieconway/bernieconway.component';
+import { LayoutModule } from '@angular/cdk/layout';
+import { MatIconModule } from '@angular/material/icon';
 
 @NgModule({
   declarations: [
@@ -32,7 +34,9 @@ import { BernieconwayComponent } from './demo/bernieconway/bernieconway.componen
     MatListModule,
     MatTableModule,
     MatGridListModule,
-    MatMenuModule
+    MatMenuModule,
+    LayoutModule,
+    MatIconModule
   ],
   providers: [],
   bootstrap: [AppComponent]

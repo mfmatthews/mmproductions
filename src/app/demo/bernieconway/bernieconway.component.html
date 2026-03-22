@@ -1,26 +1,23 @@
 <div class="main_content_frame">
     <div class="caption_frame">
         <span class="caption">MUSIC.SOUND.<b>REDEFINED</b></span>
-    </div>
-    
-    <div class="main_body_content">
         <br />
         <span class="main_body_title">Bernie Conway Demos</span>
-        <br /><br />                   
-        <div style="width:500px;">
-        <mat-grid-list cols="2" rowHeight="2:0.5">
-            <mat-grid-tile><audio title="Metropolitan Jazz Orchestra Live at Dazzle" controls  onplay="pauseRunningAudio(this);" id="song1"><source src="assets/samples/mikematthews/MetropolitanJazzOrch_Dazzle.mp3" type="audio/mpeg">Jazz Cookers</audio></mat-grid-tile>
-            <mat-grid-tile style="text-align: center;">Hello New York</mat-grid-tile>
-            <mat-grid-tile><audio title="Metropolitan Jazz Orchestra Live at Dazzle" controls><source src="assets/samples/mikematthews/MetropolitanJazzOrch_Dazzle.mp3" type="audio/mpeg">Jazz Cookers</audio></mat-grid-tile>
-            <mat-grid-tile style="text-align: center;">Hello New York</mat-grid-tile>
-            <mat-grid-tile><audio title="Metropolitan Jazz Orchestra Live at Dazzle" controls><source src="assets/samples/mikematthews/MetropolitanJazzOrch_Dazzle.mp3" type="audio/mpeg">Jazz Cookers</audio></mat-grid-tile>
-            <mat-grid-tile style="text-align: center;">Hello New York</mat-grid-tile>
-            <mat-grid-tile><audio title="Metropolitan Jazz Orchestra Live at Dazzle" controls><source src="assets/samples/mikematthews/MetropolitanJazzOrch_Dazzle.mp3" type="audio/mpeg">Jazz Cookers</audio></mat-grid-tile>
-            <mat-grid-tile style="text-align: center;">Hello New York</mat-grid-tile>
-
+    </div>
+    
+    <div class="main_body_content">                   
+        <div class="audio-grid">
+        <mat-grid-list [cols]="gridCols" rowHeight="80px">
+            <mat-grid-tile><audio controls onplay="pauseRunningAudio(this);" controlsList="nodownload"><source src="assets/samples/bernieconway/bernieconway_demo1.mp3" type="audio/mpeg"></audio></mat-grid-tile>
+            <mat-grid-tile style="text-align: center;">Demo 1</mat-grid-tile>
+            <mat-grid-tile><audio controls controlsList="nodownload"><source src="assets/samples/bernieconway/bernieconway_demo2.mp3" type="audio/mpeg"></audio></mat-grid-tile>
+            <mat-grid-tile style="text-align: center;">Demo 2</mat-grid-tile>
+            <mat-grid-tile><audio controls controlsList="nodownload"><source src="assets/samples/bernieconway/bernieconway_demo3.mp3" type="audio/mpeg"></audio></mat-grid-tile>
+            <mat-grid-tile style="text-align: center;">Demo 3</mat-grid-tile>
+            <mat-grid-tile><audio controls controlsList="nodownload"><source src="assets/samples/bernieconway/bernieconway_demo4.mp3" type="audio/mpeg"></audio></mat-grid-tile>
+            <mat-grid-tile style="text-align: center;">Demo 4</mat-grid-tile>
         </mat-grid-list>
         </div>
     </div>
 
 </div>
-

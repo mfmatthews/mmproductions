@@ -2,21 +2,34 @@
 <div class="topbuffer">
 </div>
 
-<div class="headerimage">
-  <div class="menubuffer">
-    
-  </div>
-  <div class="menu">
-  &nbsp;|
-      <a mat-button routerLink="home" style="color: #4E2583;">Home </a>&nbsp;|
-      <a mat-button routerLink="studio" style="color: #4E2583;">Equipment and Services </a>&nbsp;|
-      <a mat-button routerLink="contact" style="color: #4E2583;">Contact Us </a>&nbsp;|
-      <button mat-button [matMenuTriggerFor]="menu" style="color: #4E2583;">Demos</button>
-      <mat-menu #menu="matMenu">
-        <button mat-menu-item><a mat-button routerLink="demo/mikematthews" style="color: #4E2583;">Mike Matthews</a></button>
-        <button mat-menu-item><a mat-button routerLink="demo/bernieconway" style="color: #4E2583;">Bernie Conway</a></button>
-      </mat-menu>
+<!-- Shared menus, always in DOM -->
+<mat-menu #demosMenu="matMenu">
+  <button mat-menu-item routerLink="demo/mikematthews" style="color: #4E2583;">Mike Matthews</button>
+  <button mat-menu-item routerLink="demo/bernieconway" style="color: #4E2583;">Bernie Conway</button>
+</mat-menu>
 
+<div class="headerimage">
+  <div class="menubuffer"></div>
+
+  <!-- Desktop nav -->
+  <div class="menu" *ngIf="!isMobile">
+      <a mat-button routerLink="home" style="color: #4E2583;">Home</a>
+      <a mat-button routerLink="studio" style="color: #4E2583;">Equipment and Services</a>
+      <a mat-button routerLink="contact" style="color: #4E2583;">Contact Us</a>
+      <button mat-button [matMenuTriggerFor]="demosMenu" style="color: #4E2583;">Demos</button>
+  </div>
+
+  <!-- Mobile hamburger nav -->
+  <div class="menu menu-mobile" *ngIf="isMobile">
+      <button mat-icon-button [matMenuTriggerFor]="mobileMenu" style="color: #4E2583;">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <mat-menu #mobileMenu="matMenu">
+        <button mat-menu-item routerLink="home" style="color: #4E2583;">Home</button>
+        <button mat-menu-item routerLink="studio" style="color: #4E2583;">Equipment and Services</button>
+        <button mat-menu-item routerLink="contact" style="color: #4E2583;">Contact Us</button>
+        <button mat-menu-item [matMenuTriggerFor]="demosMenu" style="color: #4E2583;">Demos</button>
+      </mat-menu>
   </div>
 </div>
 
