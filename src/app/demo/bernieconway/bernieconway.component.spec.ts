@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 import { BernieconwayComponent } from './bernieconway.component';
 
@@ -8,7 +10,18 @@ describe('BernieconwayComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BernieconwayComponent ]
+      declarations: [ BernieconwayComponent ],
+      providers: [
+        {
+          provide: BreakpointObserver,
+          useValue: {
+            observe: () => ({
+              subscribe: () => ({ unsubscribe: () => undefined })
+            })
+          }
+        }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
 

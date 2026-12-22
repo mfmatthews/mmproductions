@@ -14,7 +14,6 @@ import {MatGridListModule} from '@angular/material/grid-list';
 import {MatMenuModule} from '@angular/material/menu';
 import { MikematthewsComponent } from './demo/mikematthews/mikematthews.component';
 import { BernieconwayComponent } from './demo/bernieconway/bernieconway.component';
-import { LayoutModule } from '@angular/cdk/layout';
 import { MatIconModule } from '@angular/material/icon';
 
 @NgModule({
@@ -35,7 +34,6 @@ import { MatIconModule } from '@angular/material/icon';
     MatTableModule,
     MatGridListModule,
     MatMenuModule,
-    LayoutModule,
     MatIconModule
   ],
   providers: [],

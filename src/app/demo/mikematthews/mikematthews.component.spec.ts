@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 import { MikematthewsComponent } from './mikematthews.component';
 
@@ -8,7 +10,18 @@ describe('MikematthewsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MikematthewsComponent ]
+      declarations: [ MikematthewsComponent ],
+      providers: [
+        {
+          provide: BreakpointObserver,
+          useValue: {
+            observe: () => ({
+              subscribe: () => ({ unsubscribe: () => undefined })
+            })
+          }
+        }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
 
