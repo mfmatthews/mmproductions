@@ -9,21 +9,9 @@
 
   <div class="menubuffer"></div>
 
-  <!-- Shared demos sub-menu, rendered from the nav model -->
-  <mat-menu #demosMenu="matMenu">
-    <button mat-menu-item *ngFor="let child of demosChildren" [routerLink]="child.routerLink" class="menu-link sub-link">{{ child.label }}</button>
-  </mat-menu>
-
   <!-- Desktop navigation -->
   <div class="menu">
-    <ng-container *ngFor="let item of navItems">
-      <ng-container *ngIf="item.children; else simpleLink">
-        <a mat-button class="menu-link" [matMenuTriggerFor]="demosMenu">{{ item.label }}</a>
-      </ng-container>
-      <ng-template #simpleLink>
-        <a mat-button class="menu-link" *ngIf="item.routerLink" [routerLink]="item.routerLink">{{ item.label }}</a>
-      </ng-template>
-    </ng-container>
+    <a mat-button class="menu-link" *ngFor="let item of navItems" [routerLink]="item.routerLink">{{ item.label }}</a>
   </div>
 
   <!-- Mobile navigation -->
@@ -33,15 +21,7 @@
 </div>
 
 <div class="mobile-nav" *ngIf="mobileNavOpen" (click)="closeMobileNav()">
-  <ng-container *ngFor="let item of navItems">
-    <ng-container *ngIf="item.children; else mobileSimpleLink">
-      <span class="mobile-nav-section">{{ item.label }}</span>
-      <a class="sub-link" *ngFor="let child of item.children" [routerLink]="child.routerLink">{{ child.label }}</a>
-    </ng-container>
-    <ng-template #mobileSimpleLink>
-      <a *ngIf="item.routerLink" [routerLink]="item.routerLink">{{ item.label }}</a>
-    </ng-template>
-  </ng-container>
+  <a *ngFor="let item of navItems" [routerLink]="item.routerLink">{{ item.label }}</a>
 </div>
 
   <br/><br/>

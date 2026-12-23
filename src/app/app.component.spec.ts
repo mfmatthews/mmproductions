@@ -58,9 +58,8 @@ describe('AppComponent', () => {
     const { component } = createComponent();
     expect(component.navItems.map(item => item.label))
       .toEqual(['Home', 'Equipment and Services', 'Contact Us', 'Demos']);
-    const demos = component.navItems.find(item => item.label === 'Demos');
-    expect(demos?.children?.map(child => child.routerLink))
-      .toEqual(['demo/mikematthews', 'demo/bernieconway']);
+    expect(component.navItems.map(item => item.routerLink))
+      .toEqual(['home', 'studio', 'contact', 'demos']);
   });
 
   it('should render one anchor per top-level nav item', () => {
@@ -83,16 +82,9 @@ describe('AppComponent', () => {
     const drawer = fixture.nativeElement.querySelector('.mobile-nav') as HTMLElement;
     expect(drawer).not.toBeNull();
 
-    const sectionLabels = Array.from(drawer.querySelectorAll('.mobile-nav-section'))
-      .map(s => s.textContent?.trim());
-    expect(sectionLabels).toEqual(['Demos']);
-
-    const subLinks = Array.from(drawer.querySelectorAll('a.sub-link')) as HTMLAnchorElement[];
-    expect(subLinks.map(a => a.textContent?.trim())).toEqual(['Mike Matthews', 'Bernie Conway']);
-
-    const plainLinks = Array.from(drawer.querySelectorAll('a:not(.sub-link)')) as HTMLAnchorElement[];
-    expect(plainLinks.map(a => a.textContent?.trim()))
-      .toEqual(['Home', 'Equipment and Services', 'Contact Us']);
+    const links = Array.from(drawer.querySelectorAll('a')) as HTMLAnchorElement[];
+    expect(links.map(a => a.textContent?.trim()))
+      .toEqual(['Home', 'Equipment and Services', 'Contact Us', 'Demos']);
   });
 
   it('should close the drawer when it is clicked', () => {

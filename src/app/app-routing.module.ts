@@ -3,8 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { StudioComponent } from './studio/studio.component';
 import { ContactComponent } from './contact/contact.component';
-import { MikematthewsComponent } from './demo/mikematthews/mikematthews.component';
-import { BernieconwayComponent } from './demo/bernieconway/bernieconway.component';
+import { DemosComponent } from './demos/demos.component';
 
 const routes: Routes = [
   {
@@ -22,20 +21,20 @@ const routes: Routes = [
   {
     path: "studio",
     component: StudioComponent
-  },  
-  {
-    path: "demo/mikematthews",
-    component: MikematthewsComponent
   },
   {
-    path: "demo/mikematthews/samples/JazzCookersBostonShuffle.mp3",
-    component: MikematthewsComponent
+    path: "demos",
+    component: DemosComponent
+  },
+  // Old per-artist demo pages; redirect so existing links keep working.
+  {
+    path: "demo/mikematthews",
+    redirectTo: "demos"
   },
   {
     path: "demo/bernieconway",
-    component: BernieconwayComponent
+    redirectTo: "demos"
   }
-
 ];
 
 @NgModule({

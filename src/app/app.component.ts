@@ -2,8 +2,7 @@ import { Component, OnDestroy, ViewEncapsulation } from '@angular/core';
 
 export interface NavItem {
   label: string;
-  routerLink?: string;
-  children?: NavItem[];
+  routerLink: string;
 }
 
 @Component({
@@ -27,13 +26,7 @@ export class AppComponent implements OnDestroy {
     { label: 'Home', routerLink: 'home' },
     { label: 'Equipment and Services', routerLink: 'studio' },
     { label: 'Contact Us', routerLink: 'contact' },
-    {
-      label: 'Demos',
-      children: [
-        { label: 'Mike Matthews', routerLink: 'demo/mikematthews' },
-        { label: 'Bernie Conway', routerLink: 'demo/bernieconway' }
-      ]
-    }
+    { label: 'Demos', routerLink: 'demos' }
   ];
 
   constructor() {
@@ -52,10 +45,6 @@ export class AppComponent implements OnDestroy {
 
   closeMobileNav(): void {
     this.mobileNavOpen = false;
-  }
-
-  get demosChildren(): NavItem[] {
-    return this.navItems.find(item => item.label === 'Demos')?.children ?? [];
   }
 
   private onMediaChange(): void {

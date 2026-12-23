@@ -1,0 +1,22 @@
+<div class="main_content_frame">
+    <div class="caption_frame">
+        <span class="caption">MUSIC.SOUND.<b>REDEFINED</b></span>
+        <br />
+        <span class="main_body_title">Demos</span>
+    </div>
+
+    <div class="main_body_content">
+        <ul class="demo-list">
+            <li class="demo" *ngFor="let demo of demos">
+                <div class="demo-text">
+                    <span class="demo-title">{{ demo.title }}</span>
+                    <span class="demo-note">{{ demo.note }}</span>
+                </div>
+                <audio class="demo-player" controls preload="metadata" controlsList="nodownload"
+                       [src]="audioSrc(demo)" [attr.aria-label]="demo.title">
+                    Your browser does not support audio playback.
+                </audio>
+            </li>
+        </ul>
+    </div>
+</div>

@@ -332,6 +332,46 @@ A:active
 	text-decoration: underline;	
 
 }
+// Demos page: one row per demo, title and note beside the player.
+.demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(78, 37, 131, 0.2);
+}
+
+.demo:last-child {
+  border-bottom: none;
+}
+
+.demo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.demo-title {
+  font-weight: bold;
+}
+
+.demo-note {
+  font-size: 13px;
+}
+
+.demo-player {
+  flex: 0 0 300px;
+  max-width: 100%;
+}
+
 // Tablet (601-900px): smaller header band between mobile and desktop.
 @include tablet {
   .headerimage {
@@ -376,6 +416,17 @@ A:active
 
   .main_body_title {
     font-size: 16px;
+  }
+
+  .demo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .demo-player {
+    flex-basis: auto;
+    width: 100%;
   }
 
   .main_body_content {

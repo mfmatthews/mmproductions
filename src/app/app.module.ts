@@ -12,8 +12,7 @@ import {MatListModule} from '@angular/material/list';
 import {MatTableModule} from '@angular/material/table';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatMenuModule} from '@angular/material/menu';
-import { MikematthewsComponent } from './demo/mikematthews/mikematthews.component';
-import { BernieconwayComponent } from './demo/bernieconway/bernieconway.component';
+import { DemosComponent } from './demos/demos.component';
 import { MatIconModule } from '@angular/material/icon';
 
 @NgModule({
@@ -22,8 +21,7 @@ import { MatIconModule } from '@angular/material/icon';
     ContactComponent,
     HomeComponent,
     StudioComponent,
-    MikematthewsComponent,
-    BernieconwayComponent
+    DemosComponent
   ],
   imports: [
     BrowserModule,
