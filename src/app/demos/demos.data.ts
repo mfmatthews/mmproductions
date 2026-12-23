@@ -23,5 +23,10 @@ export const DEMOS: Demo[] = [
     title: 'Jazz Cookers',
     note: 'Boston Shuffle.',
     file: 'JazzCookersBostonShuffle.mp3'
+  },
+  {
+    title: 'Jazz Trio',
+    note: 'Blackbird Recording',
+    file: 'BlackbirdMixdown.m4a'
   }
 ];
