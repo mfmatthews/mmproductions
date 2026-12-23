@@ -383,9 +383,27 @@ A:active
     padding: 2px 10px;
   }
 
+  // The tan banner in the content background is scaled by width and pinned to
+  // the top (not stretched with `cover`), so body text always starts below it
+  // and long pages never run past the artwork.
   .main_content_frame {
     min-height: auto;
     height: auto;
     padding-bottom: 20px;
+    background-color: #FFFFFF;
+    background-size: 100% auto;
+    background-position: center top;
+  }
+
+  .caption_frame {
+    padding: 24px 12px 0 12px;
+
+    .main_body_title {
+      margin-top: 12px;
+    }
+  }
+
+  .main_body_content {
+    padding-top: 16px;
   }
 }
