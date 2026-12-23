@@ -47,26 +47,44 @@ body {
 .header_background 
 {
 	width: 100%;
-	height: 215px;
+	height: 150px;
     margin: auto;
 }
 
 .headerimage 
 {
-	background-image: url(assets/images/header_background_mark_logo.jpg);
+	/* Layered header band: logotype wordmark over the full-width purple
+	   band art. The trademark emblem renders as a foreground <img>
+	   (.trademark) so it stacks in front of the menu. */
+	position: relative;
+	background-image:
+		url(assets/images/logotype-t.png),
+		url(assets/images/header_background.jpg);
     background-repeat: no-repeat;
-	background-size: contain;
+	background-size: auto 45%, cover;
+	background-position: 108px center, center top;
 	max-width: 930px;
 	width: 100%;
-	height: 215px;
+	height: 150px;
 	text-align: center;
     vertical-align: middle;
 	margin: auto;
 }
 
+.trademark 
+{
+	position: absolute;
+	left: 12px;
+	top: 0;
+	height: 100%;
+	width: auto;
+	z-index: 2;
+	pointer-events: none;
+}
+
 .menubuffer 
 {
-	height: 90px;
+	height: 70px;
 	text-align: center;
     margin: auto;
 
@@ -81,6 +99,8 @@ body {
 
 .menu 
 {
+	position: relative;
+	z-index: 1;
 	width: 100%;
 	text-align: center;
 	margin: auto;
@@ -88,6 +108,12 @@ body {
 	font-size : 12px;
 	font-style: normal;
 	color : #4E2583;
+}
+
+.menu-hamburger 
+{
+	position: relative;
+	z-index: 1;
 }
 
 .mat-button {
@@ -105,7 +131,7 @@ body {
 {
     position: relative;
 	width: 800px;
-	height: 174px;
+	height: 145px;
 	text-align: center;
 	
 }
@@ -309,11 +335,11 @@ A:active
 // Tablet (601-900px): smaller header band between mobile and desktop.
 @include tablet {
   .headerimage {
-    height: 160px;
+    height: 110px;
   }
 
   .menubuffer {
-    height: 60px;
+    height: 50px;
   }
 
   .main_body_content {
@@ -324,12 +350,12 @@ A:active
 // Mobile (<=600px): hamburger drawer nav, compact header and body type.
 @include mobile {
   .headerimage {
-    height: 120px;
-    background-size: cover;
+    height: 84px;
+    background-size: auto 45%, cover;
   }
 
   .menubuffer {
-    height: 30px;
+    height: 25px;
   }
 
   .menu {
