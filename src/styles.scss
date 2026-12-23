@@ -386,17 +386,21 @@ A:active
   // The tan banner in the content background is scaled by width and pinned to
   // the top (not stretched with `cover`), so body text always starts below it
   // and long pages never run past the artwork.
+  // On narrow screens the fixed-height tan banner image can't hold the
+  // wrapped caption and title, so its edge cut through the text. Instead the
+  // tan banner is drawn on the caption/title block itself (sized to fit its
+  // text) and the body text sits on white below it.
   .main_content_frame {
     min-height: auto;
     height: auto;
-    padding-bottom: 20px;
+    padding-bottom: 24px;
+    background-image: none;
     background-color: #FFFFFF;
-    background-size: 100% auto;
-    background-position: center top;
   }
 
   .caption_frame {
-    padding: 24px 12px 0 12px;
+    background-image: linear-gradient(to bottom, #FBEEB4 0%, #F3E1A6 45%, #DBC176 100%);
+    padding: 24px 12px 16px 12px;
 
     .main_body_title {
       margin-top: 12px;
