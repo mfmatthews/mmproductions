@@ -17,12 +17,12 @@ export const DEMOS: Demo[] = [
   {
     title: 'Metropolitan Jazz Orchestra',
     note: 'Live at Dazzle.',
-    file: 'MetropolitanJazzOrch_Dazzle.mp3'
+    file: 'MetropolitanJazzOrch_Dazzle.m4a'
   },
   {
     title: 'Jazz Cookers',
     note: 'Boston Shuffle.',
-    file: 'JazzCookersBostonShuffle.mp3'
+    file: 'JazzCookersBostonShuffle.m4a'
   },
   {
     title: 'Jazz Trio',
