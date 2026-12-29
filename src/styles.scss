@@ -372,6 +372,11 @@ A:active
   max-width: 100%;
 }
 
+.demo-copyright {
+  margin: 16px 0 8px;
+  font-size: 12px;
+}
+
 // Tablet (601-900px): smaller header band between mobile and desktop.
 @include tablet {
   .headerimage {

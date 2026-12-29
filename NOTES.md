@@ -45,3 +45,57 @@ entry. CloudFront caches files by name, and the deploy only invalidates
 - MP3 at 192-320 kbps also plays everywhere; fine for existing files.
 - Avoid WAV/FLAC (too large) and Opus/Ogg (inconsistent on Apple devices).
 - Keep demos short (30-90 s). A 60 s clip at 256 kbps is about 2 MB.
+
+
+# Protecting demos from copying
+
+Anything a browser can play, a listener can save. No website can fully
+prevent that, but you can make a saved copy less useful.
+
+## How someone could get a copy today
+- Direct link: the files are at public addresses such as
+  https://www.michaelmatthewsproductions.com/assets/demos/JazzCookersBostonShuffle.mp3.
+  Anyone who finds the link (page source, browser developer tools) can
+  download the file.
+- Download button: the players use `controlsList="nodownload"`, which hides
+  the download option in Chrome and Edge. Safari ignores it, and it doesn't
+  block the direct link.
+- Recording: someone can record the sound as it plays. Nothing on the web
+  side can stop that.
+
+## What helps, most to least useful
+1. Short clips with fades. A ~30-second excerpt that fades in and out shows
+   the quality without giving away the full track. Standard for demos.
+2. Lower bitrate for web copies. AAC at 128-192 kbps sounds good on a
+   website but isn't master quality. Keep full-quality versions offline.
+3. Audio watermark. A short voice tag ("Michael Matthews Productions")
+   mixed in once or twice makes a copied clip hard to reuse. Add it while
+   editing the clips.
+4. Copyright notice. A line on the Demos page such as
+   "© Michael Matthews Productions. All rights reserved."
+5. Encrypted streaming or signed links. CloudFront can stream audio in
+   encrypted segments, or serve files only through expiring links. Stops
+   casual downloading but not recording. Significant setup and extra cost;
+   not worth it for 30-second demos.
+
+Recommendation: short clips at 128-192 kbps, a voice tag if comfortable,
+and a copyright line on the page.
+
+## Cleanup to do
+- [ ] Remove the old full-length files under `assets/samples/` from the
+      bucket (still publicly reachable at their old addresses):
+      `aws s3 rm s3://www.michaelmatthewsproductions.com/assets/samples/ --recursive`
+- [ ] When the current MP3s are replaced with clips, remove the old
+      full-length files from `assets/demos/` in the bucket too; the deploy
+      (`aws s3 sync`) does not delete anything.
+- [x] Copyright line added to the bottom of the Demos page
+      (`demos.component.html`).
+
+## Right-click menu on the players
+The Demos players block the browser's right-click menu
+(`(contextmenu)="$event.preventDefault()"` in `demos.component.html`), which
+hides "Save audio as", "Copy audio address" and "Open audio in new tab".
+This only deters casual copying: the file address is still visible in the
+browser's developer tools (Network tab) and the page source. Stronger
+options (loading the audio as an in-memory blob, or signed expiring links)
+add complexity and still don't stop recording.

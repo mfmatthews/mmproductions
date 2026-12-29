@@ -13,10 +13,12 @@
                     <span class="demo-note">{{ demo.note }}</span>
                 </div>
                 <audio class="demo-player" controls preload="metadata" controlsList="nodownload"
+                       (contextmenu)="$event.preventDefault()"
                        [src]="audioSrc(demo)" [attr.aria-label]="demo.title">
                     Your browser does not support audio playback.
                 </audio>
             </li>
         </ul>
+        <p class="demo-copyright">&copy; Michael Matthews Productions. All rights reserved.</p>
     </div>
 </div>
